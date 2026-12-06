@@ -39,7 +39,7 @@ Additional CSS and JavaScript files will be added as the project develops.
 
 ## 🌐 Live Demo
 
-[View Habitly](https://habitly.codgen.in/)
+[View Habitly](https://ankita-codestack.github.io/Habitly/#overview)
 
 ## 💻 Getting Started
 
