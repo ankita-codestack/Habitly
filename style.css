@@ -1,441 +1,295 @@
-
-/* ==============================
-   1. DESIGN SYSTEM
-================================ */
-
+/* ============ Design tokens ============ */
 :root {
-    --navy: #0B1F3A;
-    --teal: #14B8A6;
-    --background: #F8FAFC;
-    --white: #FFFFFF;
+  /* Colors */
+  --navy: #0B1F3A;
+  --teal: #14B8A6;
+  --teal-dark: #0F9488;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --muted: #5B6B80;
+  --border: #E2E8F0;
 
-    --text: #334155;
-    --muted: #64748B;
-    --border: #E2E8F0;
-    --light-teal: #CCFBF1;
+  /* Spacing (multiples of 8px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
 
-    --space-1: 8px;
-    --space-2: 16px;
-    --space-3: 24px;
-    --space-4: 32px;
-    --space-5: 40px;
+  /* Shape & shadow */
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
+  --shadow-hover: 0 8px 24px rgba(11, 31, 58, 0.14);
 
-    --radius: 12px;
-    --shadow: 0 2px 10px rgba(11, 31, 58, 0.05);
+  /* Font */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* ==============================
-   2. RESET & BASE
-================================ */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ============ Reset / base ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--background);
-    color: var(--navy);
-    line-height: 1.6;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--navy);
+  background: var(--bg);
 }
 
-/* ==============================
-   3. HEADER
-================================ */
+h1, h2, h3, p {
+  margin: 0;
+}
 
-.header {
-    background: var(--navy);
-    color: var(--white);
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+/* ============ Header ============ */
+.site-header {
+  background: var(--navy);
+  color: #fff;
 }
 
 .header-inner {
-    max-width: 1200px;
-    margin: auto;
-    min-height: 76px;
-    padding: 0 var(--space-3);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-2);
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-
-    color: var(--white);
-    text-decoration: none;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.8px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: inherit;
+  text-decoration: none;
 }
 
-.brand-icon {
-    font-size: 26px;
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  background: var(--teal);
+  border-radius: var(--radius);
 }
 
-.date {
-    color: #CBD5E1;
-    font-size: 14px;
-    font-weight: 500;
+.brand-name {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-/* ==============================
-   4. MAIN CONTAINER
-================================ */
-
-.container {
-    max-width: 1200px;
-    width: calc(100% - 48px);
-    margin: auto;
+.today {
+  font-size: 14px;
+  font-weight: 500;
+  color: #CBD5E1;
 }
 
-/* ==============================
-   5. WELCOME SECTION
-================================ */
-
-.welcome {
-    padding: 48px 0 32px;
+/* ============ Main & section titles ============ */
+main {
+  flex: 1;
+  padding-block: var(--space-4) var(--space-6);
 }
 
-.section-label {
-    color: var(--teal);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    margin-bottom: var(--space-1);
+.section-title {
+  margin-bottom: var(--space-2);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
 }
 
-.welcome h1 {
-    color: var(--navy);
-    font-size: clamp(30px, 4vw, 40px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    line-height: 1.2;
+.habits {
+  margin-top: var(--space-4);
 }
 
-.subtitle {
-    color: var(--muted);
-    font-size: 15px;
-    margin-top: 12px;
-    max-width: 560px;
+/* ============ Cards ============ */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* ==============================
-   6. SUMMARY CARDS
-================================ */
-
-.summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-2);
-    margin-bottom: 48px;
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
-.stat-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-3);
-    box-shadow: var(--shadow);
-
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* ============ Summary stats ============ */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr; /* phone: one column */
+  gap: var(--space-2);
 }
 
-.stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.08);
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-left: 4px solid var(--teal);
 }
 
-.stat-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-.stat-icon {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-
-    background: var(--light-teal);
-    color: var(--navy);
-    border-radius: 8px;
-    font-weight: 700;
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-.stat-card h2 {
-    margin-top: 12px;
-    color: var(--navy);
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.stat-card h2 span {
-    color: var(--muted);
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.stat-card > p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 2px;
-}
-
-/* ==============================
-   7. HABIT SECTION
-================================ */
-
-.habits-section {
-    margin-bottom: 56px;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-3);
-}
-
-.section-header h2 {
-    font-size: 25px;
-    font-weight: 750;
-    letter-spacing: -0.7px;
-}
-
-.habit-total {
-    color: var(--navy);
-    background: var(--light-teal);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* ==============================
-   8. HABIT GRID & CARDS
-================================ */
-
+/* ============ Habit grid ============ */
 .habit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-2);
+  display: grid;
+  grid-template-columns: 1fr; /* phone: one column */
+  gap: var(--space-2);
 }
 
-.habit-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-3);
-    box-shadow: var(--shadow);
-
-    transition: transform 0.2s ease, box-shadow 0.2s ease,
-                border-color 0.2s ease;
-}
-
-.habit-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--teal);
-    box-shadow: 0 8px 22px rgba(11, 31, 58, 0.08);
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-3);
+.habit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
 }
 
 .habit-emoji {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-1);
+  font-size: 32px;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
 
-    background: #F1F5F9;
-    border-radius: 10px;
-    font-size: 24px;
+.habit-name {
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .streak {
-    background: var(--light-teal);
-    color: var(--navy);
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
+  display: inline-block;
+  padding: 4px var(--space-1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  background: rgba(20, 184, 166, 0.12);
+  border-radius: 999px;
 }
 
-.habit-card h3 {
-    color: var(--navy);
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 5px;
+/* ============ Buttons ============ */
+.btn {
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: 12px var(--space-3);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--teal);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
 }
 
-.habit-card > p {
-    color: var(--muted);
-    font-size: 13px;
-    min-height: 42px;
+.btn:hover {
+  background: var(--navy);
+  color: #fff;
 }
 
-/* ==============================
-   9. COMPLETE BUTTON
-================================ */
-
-.complete-btn {
-    width: 100%;
-    margin-top: var(--space-2);
-    padding: 11px 14px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    background: var(--teal);
-    color: var(--white);
-    border: none;
-    border-radius: 8px;
-
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-
-    transition: background 0.2s ease, transform 0.2s ease;
+.btn:active {
+  transform: scale(0.98);
 }
 
-.complete-btn span {
-    font-size: 17px;
+.btn:focus-visible,
+.brand:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
 }
 
-.complete-btn:hover {
-    background: var(--navy);
-    transform: translateY(-1px);
+/* ============ Footer ============ */
+.site-footer {
+  padding: var(--space-3) var(--space-2);
+  font-size: 14px;
+  text-align: center;
+  color: #CBD5E1;
+  background: var(--navy);
 }
 
-.complete-btn:focus-visible {
-    outline: 3px solid var(--teal);
-    outline-offset: 3px;
+.site-footer a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-/* ==============================
-   10. FOOTER
-================================ */
-
-.footer {
-    background: var(--navy);
-    color: #CBD5E1;
-    text-align: center;
-    padding: var(--space-3) var(--space-2);
-    font-size: 13px;
+.site-footer a:hover {
+  text-decoration: underline;
 }
 
-.footer strong {
-    color: var(--white);
+/* ============ Tablet (768px+) ============ */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .header-inner {
+    padding-block: var(--space-3);
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .habit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .section-title {
+    font-size: 24px;
+    margin-bottom: var(--space-3);
+  }
 }
 
-/* ==============================
-   11. TABLET RESPONSIVE
-================================ */
+/* ============ Laptop (1024px+) ============ */
+@media (min-width: 1024px) {
+  .habit-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
-@media (max-width: 768px) {
-
-    .container {
-        width: calc(100% - 40px);
-    }
-
-    .habit-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .summary {
-        gap: 12px;
-    }
-
-    .stat-card {
-        padding: 18px;
-    }
-
-    .stat-card h2 {
-        font-size: 28px;
-    }
+  main {
+    padding-block: var(--space-6) 72px;
+  }
 }
 
-/* ==============================
-   12. MOBILE RESPONSIVE
-================================ */
-
-@media (max-width: 480px) {
-
-    .header-inner {
-        min-height: 68px;
-        padding: 0 16px;
-    }
-
-    .brand {
-        font-size: 21px;
-    }
-
-    .date {
-        font-size: 11px;
-    }
-
-    .container {
-        width: calc(100% - 32px);
-    }
-
-    .welcome {
-        padding: 36px 0 26px;
-    }
-
-    .welcome h1 {
-        font-size: 30px;
-    }
-
-    .subtitle {
-        font-size: 13px;
-    }
-
-    .summary {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        margin-bottom: 40px;
-    }
-
-    .stat-card {
-        padding: 18px;
-    }
-
-    .stat-card h2 {
-        font-size: 27px;
-        margin-top: 6px;
-    }
-
-    .section-header h2 {
-        font-size: 22px;
-    }
-
-    .habit-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .habit-card {
-        padding: 20px;
-    }
-
-    .habits-section {
-        margin-bottom: 40px;
-    }
+/* ============ Respect reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
