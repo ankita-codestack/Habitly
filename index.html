@@ -1,5 +1,199 @@
-<html>
-    <head>
-        <title><h2>Habitly by Ankita Sharma</h2></title>
-    </head>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitly | Build Better Habits</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="logo">Habit<span>ly.</span></a>
+
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#habits">My Habits</a>
+                <a href="#progress">Progress</a>
+            </div>
+
+            <div class="profile">A</div>
+        </nav>
+    </header>
+
+    <main class="container" id="overview">
+
+        <section class="welcome">
+            <span class="welcome-tag">YOUR DAILY RESET ✦</span>
+            <h1>Small steps, <span>big changes.</span></h1>
+            <p>Every good habit brings you closer to the person you want to become.</p>
+            <p class="date">YOUR PERSONAL HABIT SPACE</p>
+        </section>
+
+        <!-- Summary Stats -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card glass">
+                <div class="stat-top">
+                    <span class="stat-icon">🔥</span>
+                    <span class="stat-label">Current Streak</span>
+                </div>
+                <h2 class="stat-number">7 Days</h2>
+                <p class="stat-note">Keep the momentum going!</p>
+            </article>
+
+            <article class="stat-card glass">
+                <div class="stat-top">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-label">Active Habits</span>
+                </div>
+                <h2 class="stat-number">06</h2>
+                <p class="stat-note">Your daily commitments</p>
+            </article>
+
+            <article class="stat-card glass">
+                <div class="stat-top">
+                    <span class="stat-icon">✓</span>
+                    <span class="stat-label">Completed Today</span>
+                </div>
+                <h2 class="stat-number">04/06</h2>
+                <p class="stat-note">You're doing great!</p>
+            </article>
+
+            <article class="stat-card glass">
+                <div class="stat-top">
+                    <span class="stat-icon">🌊</span>
+                    <span class="stat-label">Weekly Progress</span>
+                </div>
+                <h2 class="stat-number">78%</h2>
+                <p class="stat-note">Consistency is everything</p>
+            </article>
+
+        </section>
+
+        <!-- Habits Section -->
+
+        <section class="habits-section" id="habits">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">YOUR ROUTINE</span>
+                    <h2>Today's Habits</h2>
+                    <p>A little progress every day adds up.</p>
+                </div>
+                <span class="habit-count">06 HABITS</span>
+            </div>
+
+            <div class="habits-grid">
+
+                <article class="habit-card glass">
+                    <div class="habit-icon blue">💧</div>
+                    <span class="habit-status done">Completed</span>
+                    <h3>Drink Water</h3>
+                    <p>Stay hydrated throughout the day.</p>
+                    <div class="habit-bottom">
+                        <span>6 / 8 glasses</span>
+                        <strong>75%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width: 75%"></span>
+                    </div>
+                </article>
+
+                <article class="habit-card glass">
+                    <div class="habit-icon yellow">📚</div>
+                    <span class="habit-status done">Completed</span>
+                    <h3>Read Books</h3>
+                    <p>Make time for learning something new.</p>
+                    <div class="habit-bottom">
+                        <span>20 / 20 minutes</span>
+                        <strong>100%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width: 100%"></span>
+                    </div>
+                </article>
+
+                <article class="habit-card glass">
+                    <div class="habit-icon maroon">🏃</div>
+                    <span class="habit-status pending">In Progress</span>
+                    <h3>Morning Workout</h3>
+                    <p>Move your body and feel energetic.</p>
+                    <div class="habit-bottom">
+                        <span>15 / 30 minutes</span>
+                        <strong>50%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width: 50%"></span>
+                    </div>
+                </article>
+
+                <article class="habit-card glass">
+                    <div class="habit-icon yellow">🧘</div>
+                    <span class="habit-status done">Completed</span>
+                    <h3>Meditation</h3>
+                    <p>Give your mind a peaceful break.</p>
+                    <div class="habit-bottom">
+                        <span>10 / 10 minutes</span>
+                        <strong>100%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width: 100%"></span>
+                    </div>
+                </article>
+
+                <article class="habit-card glass">
+                    <div class="habit-icon blue">💻</div>
+                    <span class="habit-status pending">In Progress</span>
+                    <h3>Coding Practice</h3>
+                    <p>Keep building your problem-solving skills.</p>
+                    <div class="habit-bottom">
+                        <span>1 / 2 hours</span>
+                        <strong>50%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width: 50%"></span>
+                    </div>
+                </article>
+
+                <article class="habit-card glass">
+                    <div class="habit-icon maroon">🌙</div>
+                    <span class="habit-status pending">Pending</span>
+                    <h3>Sleep on Time</h3>
+                    <p>Rest well and recharge for tomorrow.</p>
+                    <div class="habit-bottom">
+                        <span>Target: 10:30 PM</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width: 0%"></span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Motivational Section -->
+
+        <section class="quote-card glass" id="progress">
+            <span class="quote-icon">✦</span>
+            <h2>Progress, not perfection.</h2>
+            <p>You don't have to be perfect. You just have to show up for yourself, one day at a time.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="#" class="footer-logo">Habitly.</a>
+        <p>Building better habits, one day at a time. 🌊</p>
+        <span>© 2026 Habitly. Made with intention.</span>
+    </footer>
+
+</body>
 </html>
