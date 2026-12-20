@@ -17,29 +17,22 @@
   />
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="scriptjs" href="script.js" />
- 
- 
 </head>
 
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-
       <a class="brand" href="#" aria-label="Habitly home">
         <span class="brand-logo">🌱</span>
         <span class="brand-name">Habitly</span>
       </a>
-
       <p class="today" id="today"></p>
-
     </div>
   </header>
 
   <main class="container">
 
-    <!-- Daily Quote -->
     <section class="quote-section">
       <div class="card quote-card">
         <p class="quote-label">DAILY INSPIRATION</p>
@@ -48,14 +41,10 @@
       </div>
     </section>
 
-
-    <!-- Summary -->
     <section class="summary">
-
       <h2 class="section-title">Your progress</h2>
 
       <div class="stats">
-
         <article class="card stat">
           <p class="stat-label">Done today</p>
           <p class="stat-value" id="done-count">0/0</p>
@@ -63,28 +52,28 @@
 
         <article class="card stat">
           <p class="stat-label">Best streak</p>
-          <p class="stat-value">Coming soon</p>
+          <p class="stat-value" id="best-streak">0 days</p>
         </article>
 
         <article class="card stat">
           <p class="stat-label">This week</p>
-          <p class="stat-value">Coming soon</p>
+          <p class="stat-value" id="weekly-rate">0%</p>
         </article>
-
       </div>
-
     </section>
 
+    <section class="weekly-progress">
+      <h2 class="section-title">Weekly activity</h2>
+      <div class="card chart-card">
+        <div class="chart" id="weekly-chart"></div>
+      </div>
+    </section>
 
-    <!-- Add Habit -->
     <section class="add-habit">
-
       <h2 class="section-title">Add a new habit</h2>
 
       <form id="habit-form">
-
         <div class="add-habit-row">
-
           <input
             type="text"
             id="habit-input"
@@ -93,16 +82,12 @@
             autocomplete="off"
           />
 
-          <button class="btn" type="submit">
-            + Add Habit
-          </button>
-
+          <button class="btn" type="submit">+ Add Habit</button>
         </div>
 
         <p class="emoji-label">Choose an emoji</p>
 
         <div class="emoji-picker" id="emoji-picker">
-
           <button type="button" class="emoji-option selected" data-emoji="💧">💧</button>
           <button type="button" class="emoji-option" data-emoji="📚">📚</button>
           <button type="button" class="emoji-option" data-emoji="🏃">🏃</button>
@@ -111,43 +96,33 @@
           <button type="button" class="emoji-option" data-emoji="😴">😴</button>
           <button type="button" class="emoji-option" data-emoji="🎯">🎯</button>
           <button type="button" class="emoji-option" data-emoji="✍️">✍️</button>
-
         </div>
 
         <p id="form-message" role="status" aria-live="polite"></p>
-
       </form>
-
     </section>
 
-
-    <!-- Habits -->
     <section class="habits">
-
       <h2 class="section-title">Today's habits</h2>
 
-      <div class="habit-grid" id="habit-grid">
-
-        <!-- JavaScript will generate habit cards here -->
-
+      <div class="habit-filters" id="habit-filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="done">Done today</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
       </div>
 
+      <div class="habit-grid" id="habit-grid"></div>
     </section>
 
   </main>
 
-
   <footer class="site-footer">
-
     <p>
       Built with the CodGen Frontend Internship |
       <a href="https://codgen.in">codgen.in</a>
     </p>
-
   </footer>
 
-
   <script src="script.js"></script>
-
 </body>
 </html>
