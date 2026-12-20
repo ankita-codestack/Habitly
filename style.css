@@ -1,3 +1,477 @@
+/* ============ Design tokens ============ */
+:root {
+  /* Colors */
+  --navy: #0B1F3A;
+  --teal: #14B8A6;
+  --teal-dark: #0F9488;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --muted: #5B6B80;
+  --border: #E2E8F0;
+
+  /* Spacing (multiples of 8px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* Shape & shadow */
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
+  --shadow-hover: 0 8px 24px rgba(11, 31, 58, 0.14);
+
+  /* Font */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ============ Reset / base ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--navy);
+  background: var(--bg);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+/* ============ Header ============ */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-2);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  background: var(--teal);
+  border-radius: var(--radius);
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.today {
+  font-size: 14px;
+  font-weight: 500;
+  color: #CBD5E1;
+}
+
+/* ============ Main & section titles ============ */
+main {
+  flex: 1;
+  padding-block: var(--space-4) var(--space-6);
+}
+
+.section-title {
+  margin-bottom: var(--space-2);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.habits {
+  margin-top: var(--space-4);
+}
+
+/* ============ Cards ============ */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ============ Summary stats ============ */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr; /* phone: one column */
+  gap: var(--space-2);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-left: 4px solid var(--teal);
+}
+
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ============ Habit grid ============ */
+.habit-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* phone: one column */
+  gap: var(--space-2);
+}
+
+.habit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.habit-emoji {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-1);
+  font-size: 32px;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+
+.habit-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.streak {
+  display: inline-block;
+  padding: 4px var(--space-1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  background: rgba(20, 184, 166, 0.12);
+  border-radius: 999px;
+}
+
+/* ============ Buttons ============ */
+.btn {
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: 12px var(--space-3);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--teal);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible,
+.brand:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  padding: var(--space-3) var(--space-2);
+  font-size: 14px;
+  text-align: center;
+  color: #CBD5E1;
+  background: var(--navy);
+}
+
+.site-footer a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ============ Tablet (768px+) ============ */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .header-inner {
+    padding-block: var(--space-3);
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .habit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .section-title {
+    font-size: 24px;
+    margin-bottom: var(--space-3);
+  }
+}
+
+/* ============ Laptop (1024px+) ============ */
+@media (min-width: 1024px) {
+  .habit-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  main {
+    padding-block: var(--space-6) 72px;
+  }
+}
+
+/* ============ Respect reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ============ Daily Quote ============ */
+
+.quote-section {
+  margin-bottom: var(--space-4);
+}
+
+.quote-card {
+  border-left: 4px solid var(--teal);
+}
+
+.quote-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--teal-dark);
+  margin-bottom: 12px;
+}
+
+#quote-text {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+#quote-author {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+
+/* ============ Add Habit ============ */
+
+.add-habit {
+  margin-top: var(--space-4);
+}
+
+.add-habit-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#habit-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+#habit-input:focus {
+  border-color: var(--teal-dark);
+}
+
+.add-habit-row .btn {
+  width: auto;
+  margin-top: 0;
+}
+
+.emoji-label {
+  margin-top: 16px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.emoji-option {
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.emoji-option.selected {
+  border: 2px solid var(--teal-dark);
+  background: rgba(20, 184, 166, 0.12);
+}
+
+#form-message {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #B45309;
+}
+
+
+/* ============ Dynamic Habit Cards ============ */
+
+.habit-grid {
+  margin-top: var(--space-2);
+}
+
+.habit {
+  min-width: 0;
+}
+
+.habit-actions {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.habit-actions .btn {
+  flex: 1;
+  margin-top: 0;
+}
+
+.btn.completed {
+  color: white;
+  background: var(--teal-dark);
+}
+
+.btn.delete-btn {
+  width: auto;
+  padding-inline: 16px;
+  color: #B91C1C;
+  background: #FEF2F2;
+}
+
+.btn.delete-btn:hover {
+  color: white;
+  background: #B91C1C;
+}
+
+.habit.done {
+  border: 1px solid var(--teal);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+  background: white;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.empty-state h3 {
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+
+/* ============ Mobile ============ */
+
+@media (max-width: 480px) {
+
+  .add-habit-row {
+    flex-direction: column;
+  }
+
+  .add-habit-row .btn {
+    width: 100%;
+  }
+
+  .habit-actions {
+    flex-direction: column;
+  }
+
+  .habit-actions .btn {
+    width: 100%;
+  }
+
+}
 
 /* ============ Weekly Progress ============ */
 
