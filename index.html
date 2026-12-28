@@ -1,39 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>Habitly – Build habits that stick</title>
   <meta name="description" content="Habitly is a simple daily habit tracker." />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>Habitly – Build habits that stick</title>
+
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("habitly-theme");
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      document.documentElement.dataset.theme = savedTheme || systemTheme;
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#" aria-label="Habitly home">
-        <span class="brand-logo">🌱</span>
+        <span class="brand-logo" aria-hidden="true">🌱</span>
         <span class="brand-name">Habitly</span>
       </a>
-      <p class="today" id="today"></p>
+
+      <div class="header-actions">
+        <p class="today" id="today"></p>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          title="Switch theme"
+        >
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-
-    <section class="quote-section">
+    <section class="quote-section" aria-label="Daily inspiration">
       <div class="card quote-card">
         <p class="quote-label">DAILY INSPIRATION</p>
         <p id="quote-text">Loading...</p>
@@ -41,20 +58,17 @@
       </div>
     </section>
 
-    <section class="summary">
-      <h2 class="section-title">Your progress</h2>
-
+    <section class="summary" aria-labelledby="progress-title">
+      <h2 class="section-title" id="progress-title">Your progress</h2>
       <div class="stats">
         <article class="card stat">
           <p class="stat-label">Done today</p>
           <p class="stat-value" id="done-count">0/0</p>
         </article>
-
         <article class="card stat">
           <p class="stat-label">Best streak</p>
           <p class="stat-value" id="best-streak">0 days</p>
         </article>
-
         <article class="card stat">
           <p class="stat-label">This week</p>
           <p class="stat-value" id="weekly-rate">0%</p>
@@ -62,65 +76,66 @@
       </div>
     </section>
 
-    <section class="weekly-progress">
-      <h2 class="section-title">Weekly activity</h2>
+    <section class="weekly-progress" aria-labelledby="weekly-title">
+      <h2 class="section-title" id="weekly-title">Weekly activity</h2>
       <div class="card chart-card">
-        <div class="chart" id="weekly-chart"></div>
+        <div
+          class="chart"
+          id="weekly-chart"
+          role="group"
+          aria-label="Habit completion over the last seven days"
+        ></div>
       </div>
     </section>
 
-    <section class="add-habit">
-      <h2 class="section-title">Add a new habit</h2>
-
+    <section class="add-habit" aria-labelledby="add-title">
+      <h2 class="section-title" id="add-title">Add a new habit</h2>
       <form id="habit-form">
         <div class="add-habit-row">
+          <label class="visually-hidden" for="habit-input">Habit name</label>
           <input
             type="text"
             id="habit-input"
             placeholder="e.g. Read 20 pages"
             maxlength="50"
             autocomplete="off"
+            required
           />
-
-          <button class="btn" type="submit">+ Add Habit</button>
+          <button class="btn add-btn" type="submit">+ Add Habit</button>
         </div>
 
         <p class="emoji-label">Choose an emoji</p>
-
-        <div class="emoji-picker" id="emoji-picker">
-          <button type="button" class="emoji-option selected" data-emoji="💧">💧</button>
-          <button type="button" class="emoji-option" data-emoji="📚">📚</button>
-          <button type="button" class="emoji-option" data-emoji="🏃">🏃</button>
-          <button type="button" class="emoji-option" data-emoji="🧘">🧘</button>
-          <button type="button" class="emoji-option" data-emoji="💻">💻</button>
-          <button type="button" class="emoji-option" data-emoji="😴">😴</button>
-          <button type="button" class="emoji-option" data-emoji="🎯">🎯</button>
-          <button type="button" class="emoji-option" data-emoji="✍️">✍️</button>
+        <div class="emoji-picker" id="emoji-picker" aria-label="Choose a habit emoji">
+          <button type="button" class="emoji-option selected" data-emoji="💧" aria-label="Water">💧</button>
+          <button type="button" class="emoji-option" data-emoji="📚" aria-label="Reading">📚</button>
+          <button type="button" class="emoji-option" data-emoji="🏃" aria-label="Running">🏃</button>
+          <button type="button" class="emoji-option" data-emoji="🧘" aria-label="Meditation">🧘</button>
+          <button type="button" class="emoji-option" data-emoji="💻" aria-label="Coding">💻</button>
+          <button type="button" class="emoji-option" data-emoji="😴" aria-label="Sleep">😴</button>
+          <button type="button" class="emoji-option" data-emoji="🎯" aria-label="Goals">🎯</button>
+          <button type="button" class="emoji-option" data-emoji="✍️" aria-label="Writing">✍️</button>
         </div>
-
         <p id="form-message" role="status" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="habits">
-      <h2 class="section-title">Today's habits</h2>
-
-      <div class="habit-filters" id="habit-filters">
-        <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="done">Done today</button>
-        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+    <section class="habits" aria-labelledby="habits-title">
+      <h2 class="section-title" id="habits-title">Today's habits</h2>
+      <div class="habit-filters" id="habit-filters" aria-label="Filter habits">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done today</button>
+        <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
       </div>
-
-      <div class="habit-grid" id="habit-grid"></div>
+      <div class="habit-grid" id="habit-grid" aria-live="polite"></div>
     </section>
-
   </main>
 
   <footer class="site-footer">
     <p>
       Built with the CodGen Frontend Internship |
-      <a href="https://codgen.in">codgen.in</a>
+      <a href="https://codgen.in" target="_blank" rel="noreferrer">codgen.in</a>
     </p>
+    <p class="footer-note">Build better habits, one day at a time.</p>
   </footer>
 
   <script src="script.js"></script>
